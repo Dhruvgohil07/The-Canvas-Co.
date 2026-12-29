@@ -16,6 +16,42 @@ Use the conventions of the language and framework selected for the project. When
 
 No test framework or coverage threshold is configured. When introducing tests, document the framework, test locations, file naming convention, and commands for running the suite and an individual test. Add regression tests for bug fixes once a test harness is available.
 
+## Mandatory Task Development Workflow
+
+Every development task follows these phases in order.
+
+1. Context gathering and task selection
+2. Detailed task-level implementation planning
+3. Human approval of the implementation plan
+4. Incremental implementation
+5. Testing and acceptance criteria verification
+6. Independent code review
+7. Resolution of required review findings
+8. Documentation and task finalization
+9. Git commit
+
+### Planning Rules
+
+- Obtain human approval of the task-specific plan before beginning implementation.
+- Ground the plan in the existing codebase and approved project documentation.
+- Store the approved plan in `docs/plans/TASK-ID.md`, replacing `TASK-ID` with the actual task ID.
+- Identify scope, dependencies, technical approach, file-level changes, implementation sequence, testing strategy, risks, and acceptance criteria.
+- Obtain renewed human approval before proceeding with a significant deviation.
+
+### Implementation Rules
+
+- Work on one approved task at a time and limit changes to its scope.
+- Write tests alongside implementation.
+- Preserve existing functionality outside the approved changes.
+- Disclose failures and unresolved issues.
+
+### Completion Rules
+
+- Verify every acceptance criterion and resolve all required independent code review findings before marking the task complete. Passing tests are one part of this verification.
+- Update relevant documentation to reflect the actual implementation.
+- Keep task status accurate in `docs/TASKS.md`.
+- Stop after finalizing and committing the task. Wait for explicit direction before starting the next task.
+
 ## Commits and Pull Requests
 
 - Create commits locally in the repository owner's configured Git environment. Only the owner pushes to GitHub, using their configured account.
