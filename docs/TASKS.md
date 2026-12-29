@@ -8,7 +8,7 @@ The FastAPI starter, Jinja homepage, Psycopg readiness check, local setup instru
 
 | ID | Task | Depends on | Done when |
 | --- | --- | --- | --- |
-| M1-01 | **In Review.** Verify local PostgreSQL, configure Alembic, and add isolated database integration tests. Introduce application schema migrations with the workflows that use them. | Phase 7 approval | The readiness endpoint reaches live PostgreSQL. A test-only revision upgrades and downgrades in an empty isolated schema, and the smoke suite passes without PostgreSQL. |
+| M1-01 | **Completed.** Verify local PostgreSQL, configure Alembic, and add isolated database integration tests. Introduce application schema migrations with the workflows that use them. | Phase 7 approval | The readiness endpoint reaches live PostgreSQL. A test-only revision upgrades and downgrades in an empty isolated schema, and the smoke suite passes without PostgreSQL. |
 
 ## 2. Take an artist from application to a public listing
 

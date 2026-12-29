@@ -25,4 +25,4 @@ M1-01 uses Alembic with handwritten PostgreSQL revisions and the Psycopg 3 drive
 8. Development — `PROGRESS.md` and source code
 9. Deployment — `DEPLOYMENT.md`
 
-Architecture is the next phase. The existing starter is available for development after design and task planning.
+Phase 8 is underway. M1-01 verified the PostgreSQL foundation and migration workflow. Application revisions will accompany the workflows that use them.
