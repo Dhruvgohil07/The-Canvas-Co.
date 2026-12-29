@@ -1,6 +1,6 @@
 # The Canvas Co. project overview
 
-**Approval status — Ready for project owner review.** The confirmed scope reflects decisions made during discovery. Approval of this consolidated baseline is pending.
+**Approval status — MVP scope approved by the project owner.** Open decisions are deferred. See the [implementation plan](IMPLEMENTATION_PLAN.md) for the proposed delivery sequence.
 
 The Canvas Co. is a curated marketplace for original physical artwork. It helps buyers discover and purchase art confidently by showing details, different angles, and how large a piece looks in a sample room. Individual artists can reach buyers across India and manage their own listings after seller approval.
 

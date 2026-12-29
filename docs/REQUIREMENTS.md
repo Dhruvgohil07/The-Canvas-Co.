@@ -1,6 +1,6 @@
 # The Canvas Co. MVP requirements
 
-**Approval status — Ready for project owner review.** Confirmed requirements reflect decisions made during discovery. Assumptions, proposed checks, and unresolved questions each have their own section.
+**Approval status — MVP scope approved by the project owner.** Assumptions and proposed checks remain provisional. Unresolved questions are deferred.
 
 See the [project overview](PROJECT_OVERVIEW.md) for objectives, launch scope, roles, MVP features, and future candidates.
 
