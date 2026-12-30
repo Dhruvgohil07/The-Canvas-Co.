@@ -14,7 +14,8 @@
 | --- | --- |
 | `accounts` | `id`, unique normalized `email`, optional normalized `mobile`, `email_verified_at`, `mobile_verified_at`, `status`, `created_at`. Contact changes clear verification for the changed value. Staff permission is independent of seller approval. |
 | `staff_permissions` | `account_id` → accounts, `permission`. Composite key. Separate permissions for seller review, shipping fees, fulfillment, and refunds. |
-| `sessions` | `id`, `account_id` → accounts, unique `token_digest`, `expires_at`, `revoked_at`. Store a digest of the opaque session token. Sign-in method and verification provider data needs remain open. |
+| `sessions` | `id`, `account_id` → accounts, unique `token_digest`, `expires_at`, `revoked_at`. Store a digest of the opaque session token. Successful account entry prunes up to 100 rows that expired more than seven days ago, including previously revoked sessions. M2-01 adds `accounts.password_hash` for email/password entry. Verification provider data needs remain open. |
+| `identity_throttles` | Window start and bucket form the primary key. An atomic update increments the attempt count up to the configured limit. Entry traffic removes expired windows. |
 | `seller_profiles` | `id`, unique `account_id` → accounts, `display_name`. The same account can appear as an order buyer. Publishing checks the current approval. |
 | `seller_applications` | `id`, `seller_id` → seller_profiles, `status`, portfolio references, `submitted_at`, `reviewed_by` → accounts, `reviewed_at`, `review_note`. One pending application and at most one current approval per seller. |
 | `seller_portfolio_files` | `id`, `application_id` → seller_applications, private `object_key`, `media_type`, `byte_size`. A portfolio can also reference external work. |

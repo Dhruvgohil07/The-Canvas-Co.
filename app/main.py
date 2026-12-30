@@ -7,8 +7,11 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from app.identity.routes import router as identity_router
+
 app_directory = Path(__file__).resolve().parent
 app = FastAPI(title="The Canvas Co.")
+app.include_router(identity_router)
 app.mount("/static", StaticFiles(directory=app_directory / "static"), name="static")
 templates = Jinja2Templates(directory=app_directory / "templates")
 

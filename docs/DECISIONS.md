@@ -12,6 +12,10 @@ The existing foundation uses Jinja for templates and Psycopg for database connec
 
 M1-01 uses Alembic with handwritten PostgreSQL revisions and the Psycopg 3 driver. Migrations run through the CLI. The application continues to use Psycopg directly. Integration tests use a dedicated PostgreSQL database and a disposable schema per test.
 
+M2-01 uses normalized email and Argon2id password hashing for account entry. PostgreSQL stores opaque session token digests and supports immediate revocation. Sessions expire after eight hours and CSRF form tokens expire after 30 minutes. Fixed 15-minute limits allow 10 sign-in attempts per email, 30 per client IP, and 10 sign-up attempts per client IP. Staff permissions are provisioned individually through an operator command. Password recovery and public deployment proxy settings remain open.
+
+Staff grants require an active account with verified email. Password work runs outside database transactions with up to four concurrent operations per worker. Successful account entry removes up to 100 sessions whose expiry is more than seven days old.
+
 ## Project sequence
 
 0. Initialization — `AGENTS.md`

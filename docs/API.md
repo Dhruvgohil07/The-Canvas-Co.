@@ -29,9 +29,9 @@ Propose short-lived, integrity-protected questionnaire state tied to the browser
 | Method and path | Access and contract |
 | --- | --- |
 | `GET /sign-in`, `GET /sign-up` | Public. Render account entry forms. |
-| `POST /sign-in`, `POST /sign-up` | Public with CSRF and rate limits. Accept the identity and credentials required by the chosen sign-in method. Create or continue the account flow and redirect to a safe return path or the account page. Credential fields remain provider-dependent. |
+| `POST /sign-in`, `POST /sign-up` | Public with CSRF and rate limits. Submit URL-encoded `email`, `password`, `csrf_token`, and optional `return_to`. Success creates a fresh session and redirects with `303` to a validated local path or `/account`. Invalid input or rejected credentials render HTML with `422`. Throttled requests return `429` and `Retry-After`. |
 | `POST /sign-out` | Revoke the current session, clear its cookie, and redirect home. |
-| `GET /account` | Signed-in account. Show verification status, buyer order access, and seller access on the same account. |
+| `GET /account` | Signed-in account. Show verification status. Buyer order and seller access will be added with their respective workflows. |
 | `POST /account/verification/{channel}/start` | Signed-in account. Channel is `email` or `mobile`. Accept `destination` when setting or changing the contact. Start a time-limited challenge for the normalized value and redirect to the verification form. |
 | `GET /account/verification/{channel}` | Signed-in account. Show the verification form and masked destination for the current challenge. |
 | `POST /account/verification/{channel}/confirm` | Signed-in account. Accept `challenge_id` and `proof`. Verify purpose, account, destination, and expiry. Redirect to account status on success. |

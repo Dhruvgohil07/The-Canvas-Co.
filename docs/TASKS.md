@@ -14,7 +14,7 @@ The FastAPI starter, Jinja homepage, Psycopg readiness check, local setup instru
 
 | ID | Task | Depends on | Done when |
 | --- | --- | --- | --- |
-| M2-01 | Implement account entry, sign-in and sign-out, sessions, CSRF, resource ownership, and staff permissions. Decide the sign-in method before building the credential flow. | M1-01 | One account can gain seller access while retaining buyer access. An expired session, missing CSRF token, or missing staff permission blocks the relevant action. |
+| M2-01 | **Completed.** Implement account entry, sign-in and sign-out, sessions, CSRF, resource ownership, and staff permissions using the [approved plan](plans/M2-01.md). | M1-01 | Account identity stays stable as permissions change. An expired session, missing CSRF token, or missing staff permission blocks the relevant action. Verify seller approval on that identity in M2-02 and purchasing in M4-03. |
 | M2-02 | Add email and mobile verification, seller applications, private portfolios, and staff approval. Use the selected verification and media integrations. | M2-01 | An applicant verifies both contacts and submits a portfolio. Authorized staff can approve them, and unrelated users cannot access the portfolio. |
 | M2-03 | Add listing forms, media uploads, validation, and publication for approved artists. | M2-02 | An unapproved artist cannot publish. An approved artist can publish a complete listing with a front photo and an alternate angle. Invalid edits cannot leave a published listing incomplete. |
 | M2-04 | Render the public gallery and artwork detail pages with INR prices and pagination. | M2-03 | A signed-out visitor can find the artist's published artwork and see its price. Unpublished artwork remains private. |
@@ -62,7 +62,7 @@ Covers **SUP-01, SUP-02, PAY-01, and PAY-02**.
 
 | Before completing | Resolve |
 | --- | --- |
-| M2-01 through M2-03 | Sign-in method, verification delivery, media storage, and upload limits. |
+| M2-02 and M2-03 | Verification delivery, media storage, and upload limits. |
 | M3-01 and M3-02 | Standard room references, questionnaire sign-in, question paths, genres and styles, ranking, and few-match behavior. |
 | M4-01 through M4-03 | Flat shipping fee policy, delivery eligibility, payment provider and methods, quote and claim expiry, and payment retry rules. Validate that the provider supports partial refunds and delayed seller settlement before integrating checkout. |
 | M5-02 through M5-04 | Cancellation and refund policies, escalation, commission threshold and rate, ordering at the threshold, refund effects on the allowance, payout timing, and holds for open reports. |

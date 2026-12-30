@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Sign in' if action == 'sign-in' else 'Create an account' if action else 'Account' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}">
+</head>
+<body>
+  <main>
+    <h1>{{ 'Sign in' if action == 'sign-in' else 'Create an account' if action else 'Account' }}</h1>
+    {% if message %}<p role="alert">{{ message }}</p>{% endif %}
+    {% if action %}
+    <form method="post" action="/{{ action }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <input type="hidden" name="return_to" value="{{ target }}">
+      <p><label for="email">Email</label><br>
+        <input type="email" id="email" name="email" autocomplete="username" maxlength="254" required></p>
+      <p><label for="password">Password</label><br>
+        <input type="password" id="password" name="password" required
+          {% if action == 'sign-up' %} autocomplete="new-password" minlength="15" aria-describedby="password-hint"
+          {% else %} autocomplete="current-password"{% endif %}></p>
+      {% if action == 'sign-up' %}<p id="password-hint">Use at least 15 characters.</p>{% endif %}
+      <button type="submit">{{ 'Sign in' if action == 'sign-in' else 'Create account' }}</button>
+    </form>
+    <p>{% if action == 'sign-in' %}<a href="/sign-up">Create an account</a>
+      {% else %}<a href="/sign-in">Sign in</a>{% endif %}</p>
+    {% elif sign_in %}<p><a href="/sign-in">Sign in</a></p>{% endif %}
+    <p><a href="/">Home</a></p>
+  </main>
+</body>
+</html>

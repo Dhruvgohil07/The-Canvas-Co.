@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Your account</h1>
+    <p>{{ account.email }}</p>
+    <dl>
+      <dt>Email verification</dt>
+      <dd>{{ 'Verified' if account.email_verified_at else 'Unverified' }}</dd>
+      <dt>Mobile verification</dt>
+      <dd>{{ 'Verified' if account.mobile_verified_at else 'Unverified' }}</dd>
+    </dl>
+    <form method="post" action="/sign-out">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <button type="submit">Sign out</button>
+    </form>
+    <p><a href="/">Home</a></p>
+  </main>
+</body>
+</html>
